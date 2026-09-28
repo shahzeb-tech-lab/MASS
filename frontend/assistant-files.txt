@@ -1,0 +1,2247 @@
+﻿===== ApprovalCard.tsx =====
+
+===== Assistant.module.css =====
+.page {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  color: var(--text);
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 8px;
+
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+
+  color: var(--primary);
+}
+
+.title {
+  margin: 0;
+
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: clamp(28px, 3vw, 42px);
+  line-height: 1.08;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+
+  color: var(--text);
+}
+
+.description {
+  max-width: 720px;
+  margin-top: 10px;
+
+  font-size: 14px;
+  line-height: 1.7;
+
+  color: var(--text-secondary);
+}
+
+.status {
+  flex-shrink: 0;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 9px 13px;
+
+  border: 1px solid var(--border);
+  border-radius: 999px;
+
+  background: var(--surface);
+
+  color: var(--text-secondary);
+
+  font-size: 12px;
+  font-weight: 600;
+
+  box-shadow: var(--shadow-sm);
+}
+
+.statusDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+
+  background: var(--success);
+
+  box-shadow: 0 0 0 4px
+    color-mix(in srgb, var(--success) 12%, transparent);
+}
+
+/* =========================
+   MAIN WORKSPACE
+========================= */
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 350px;
+  gap: 18px;
+
+  min-height: 650px;
+}
+
+/* =========================
+   PANELS
+========================= */
+
+.chatPanel,
+.contextPanel {
+  min-width: 0;
+
+  border: 1px solid var(--border);
+  border-radius: 20px;
+
+  background: var(--surface);
+
+  box-shadow: var(--shadow-md);
+
+  overflow: hidden;
+}
+
+.chatPanel {
+  display: flex;
+  flex-direction: column;
+  min-height: 650px;
+}
+
+.contextPanel {
+  min-height: 650px;
+}
+
+/* =========================
+   PANEL HEADER
+========================= */
+
+.panelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 22px 24px;
+
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.panelTitle {
+  margin: 0;
+
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 17px;
+  line-height: 1.3;
+  font-weight: 700;
+
+  color: var(--text);
+}
+
+/* =========================
+   MESSAGES
+========================= */
+
+.messages {
+  flex: 1;
+
+  min-height: 0;
+  overflow-y: auto;
+
+  padding: 24px;
+}
+
+.message {
+  width: min(78%, 720px);
+
+  padding: 14px 16px;
+  margin-bottom: 14px;
+
+  border: 1px solid var(--border);
+  border-radius: 16px;
+
+  animation: messageIn 0.22s ease both;
+}
+
+.message p {
+  margin: 6px 0 0;
+
+  font-size: 14px;
+  line-height: 1.65;
+
+  color: var(--text);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.messageRole {
+  display: block;
+
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+
+  color: var(--text-muted);
+}
+
+.userMessage {
+  margin-left: auto;
+
+  border-color: color-mix(
+    in srgb,
+    var(--primary) 25%,
+    var(--border)
+  );
+
+  background: var(--primary-soft);
+}
+
+.userMessage .messageRole {
+  color: var(--primary);
+}
+
+.assistantMessage {
+  margin-right: auto;
+
+  background: var(--surface-soft);
+}
+
+/* =========================
+   EMPTY STATE
+========================= */
+
+.emptyState {
+  min-height: 430px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 40px;
+
+  text-align: center;
+}
+
+.emptyIcon {
+  width: 56px;
+  height: 56px;
+
+  display: grid;
+  place-items: center;
+
+  margin-bottom: 18px;
+
+  border: 1px solid color-mix(
+    in srgb,
+    var(--primary) 24%,
+    var(--border)
+  );
+
+  border-radius: 18px;
+
+  background: var(--primary-soft);
+
+  color: var(--primary);
+
+  font-size: 25px;
+
+  box-shadow:
+    0 0 35px
+      color-mix(in srgb, var(--primary) 10%, transparent);
+}
+
+.emptyState h3 {
+  margin: 0;
+
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+
+  color: var(--text);
+}
+
+.emptyState p {
+  max-width: 500px;
+
+  margin: 9px auto 0;
+
+  font-size: 13px;
+  line-height: 1.7;
+
+  color: var(--text-secondary);
+}
+
+/* =========================
+   ERROR
+========================= */
+
+.error {
+  margin: 0 24px 14px;
+  padding: 11px 13px;
+
+  border: 1px solid color-mix(
+    in srgb,
+    var(--danger) 25%,
+    var(--border)
+  );
+
+  border-radius: 12px;
+
+  background: color-mix(
+    in srgb,
+    var(--danger) 7%,
+    var(--surface)
+  );
+
+  color: var(--danger);
+
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* =========================
+   COMPOSER
+========================= */
+
+.composer {
+  padding: 18px 20px 20px;
+
+  border-top: 1px solid var(--border-soft);
+
+  background: var(--surface);
+}
+
+.composer textarea {
+  width: 100%;
+  min-height: 82px;
+  max-height: 220px;
+
+  resize: vertical;
+
+  padding: 14px 15px;
+
+  border: 1px solid var(--border);
+  border-radius: 14px;
+
+  outline: none;
+
+  background: var(--surface-soft);
+
+  color: var(--text);
+
+  font-size: 14px;
+  line-height: 1.6;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.composer textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.composer textarea:focus {
+  border-color: color-mix(
+    in srgb,
+    var(--primary) 55%,
+    var(--border)
+  );
+
+  background: var(--surface);
+
+  box-shadow:
+    0 0 0 3px
+      color-mix(in srgb, var(--primary) 10%, transparent);
+}
+
+.composer textarea:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.composerFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 16px;
+
+  margin-top: 11px;
+}
+
+.composerHint {
+  min-width: 0;
+
+  font-size: 10px;
+  line-height: 1.5;
+
+  color: var(--text-muted);
+}
+
+.sendButton {
+  flex-shrink: 0;
+
+  min-width: 82px;
+  height: 38px;
+
+  padding: 0 16px;
+
+  border-radius: 10px;
+
+  background: var(--primary);
+  color: #06111c;
+
+  font-size: 12px;
+  font-weight: 800;
+
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    opacity 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.sendButton:hover:not(:disabled) {
+  transform: translateY(-1px);
+
+  background: var(--primary-hover);
+
+  box-shadow:
+    0 8px 24px
+      color-mix(in srgb, var(--primary) 18%, transparent);
+}
+
+.sendButton:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.sendButton:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* =========================
+   RAG CONTEXT
+========================= */
+
+.contextPanel {
+  display: flex;
+  flex-direction: column;
+}
+
+.contextEmpty {
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 34px;
+
+  text-align: center;
+}
+
+.contextIcon {
+  width: 52px;
+  height: 52px;
+
+  display: grid;
+  place-items: center;
+
+  margin-bottom: 16px;
+
+  border: 1px solid var(--border);
+
+  border-radius: 16px;
+
+  background: var(--surface-soft);
+
+  color: var(--primary);
+
+  font-size: 22px;
+}
+
+.contextEmpty h3 {
+  margin: 0;
+
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+
+  color: var(--text);
+}
+
+.contextEmpty p {
+  max-width: 260px;
+
+  margin-top: 9px;
+
+  font-size: 12px;
+  line-height: 1.7;
+
+  color: var(--text-secondary);
+}
+
+/* =========================
+   SCROLLBAR
+========================= */
+
+.messages,
+.contextPanel {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+.messages::-webkit-scrollbar,
+.contextPanel::-webkit-scrollbar {
+  width: 6px;
+}
+
+.messages::-webkit-scrollbar-track,
+.contextPanel::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.messages::-webkit-scrollbar-thumb,
+.contextPanel::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 999px;
+}
+
+/* =========================
+   ANIMATION
+========================= */
+
+@keyframes messageIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 1100px) {
+  .workspace {
+    grid-template-columns: minmax(0, 1fr) 300px;
+  }
+
+  .message {
+    width: min(84%, 680px);
+  }
+}
+
+@media (max-width: 900px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .contextPanel {
+    min-height: 360px;
+  }
+
+  .chatPanel {
+    min-height: 620px;
+  }
+
+  .contextEmpty {
+    min-height: 280px;
+  }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 767px) {
+  .header {
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .title {
+    font-size: 29px;
+  }
+
+  .description {
+    font-size: 13px;
+  }
+
+  .status {
+    align-self: flex-start;
+  }
+
+  .workspace {
+    gap: 12px;
+  }
+
+  .chatPanel {
+    min-height: 560px;
+    border-radius: 16px;
+  }
+
+  .contextPanel {
+    min-height: 340px;
+    border-radius: 16px;
+  }
+
+  .panelHeader {
+    padding: 17px 16px;
+  }
+
+  .messages {
+    padding: 18px 14px;
+  }
+
+  .message {
+    width: 92%;
+    padding: 12px 13px;
+    border-radius: 14px;
+  }
+
+  .message p {
+    font-size: 13px;
+  }
+
+  .emptyState {
+    min-height: 360px;
+    padding: 28px 18px;
+  }
+
+  .composer {
+    padding: 13px;
+  }
+
+  .composerFooter {
+    align-items: flex-end;
+  }
+
+  .composerHint {
+    max-width: 65%;
+  }
+
+  .sendButton {
+    min-width: 76px;
+  }
+}
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media (max-width: 480px) {
+  .title {
+    font-size: 26px;
+  }
+
+  .panelTitle {
+    font-size: 15px;
+  }
+
+  .message {
+    width: 96%;
+  }
+
+  .composer textarea {
+    min-height: 74px;
+  }
+
+  .composerFooter {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .composerHint {
+    max-width: none;
+  }
+
+  .sendButton {
+    width: 100%;
+  }
+
+  .contextEmpty {
+    padding: 26px 18px;
+  }
+}
+
+/* =========================
+   REDUCED MOTION
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .message {
+    animation: none;
+  }
+
+  .composer textarea,
+  .sendButton {
+    transition: none;
+  }
+}
+
+===== AssistantWorkspace.module.css =====
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: clamp(16px, 3vw, 42px);
+
+  isolation: isolate;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+
+  background: rgba(2, 8, 18, 0.68);
+
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  cursor: default;
+
+  animation: backdropIn 0.22s ease both;
+}
+
+.workspace {
+  position: relative;
+  z-index: 1;
+
+  width: min(1180px, 100%);
+  height: min(820px, calc(100dvh - 48px));
+
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(103, 232, 249, 0.14);
+  border-radius: 22px;
+
+  background:
+    radial-gradient(
+      circle at 50% 0%,
+      rgba(34, 211, 238, 0.065),
+      transparent 35%
+    ),
+    #091321;
+
+  box-shadow:
+    0 40px 100px rgba(0, 0, 0, 0.52),
+    0 0 80px rgba(34, 211, 238, 0.055),
+    inset 0 1px 0 rgba(255, 255, 255, 0.035);
+
+  animation: workspaceIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* HEADER */
+
+.header {
+  min-height: 76px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 22px;
+
+  border-bottom: 1px solid rgba(148, 163, 184, 0.09);
+}
+
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.aiMark {
+  position: relative;
+
+  width: 40px;
+  height: 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid rgba(103, 232, 249, 0.2);
+  border-radius: 12px;
+
+  background: rgba(34, 211, 238, 0.055);
+
+  box-shadow: 0 0 22px rgba(34, 211, 238, 0.06);
+}
+
+.aiMark::before {
+  content: "";
+
+  position: absolute;
+  inset: 7px;
+
+  border: 1px solid rgba(103, 232, 249, 0.25);
+  border-radius: 50%;
+}
+
+.aiCore {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: #67e8f9;
+
+  box-shadow:
+    0 0 8px rgba(103, 232, 249, 0.9),
+    0 0 18px rgba(34, 211, 238, 0.5);
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.titleRow h1 {
+  color: #f8fafc;
+
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+
+  letter-spacing: 0.1em;
+}
+
+.identity p {
+  margin-top: 3px;
+
+  color: #64748b;
+
+  font-size: 10px;
+}
+
+.liveBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+
+  padding: 4px 7px;
+
+  border: 1px solid rgba(34, 197, 94, 0.13);
+  border-radius: 5px;
+
+  color: #6ee7b7;
+
+  font-size: 7px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.liveBadge span {
+  width: 4px;
+  height: 4px;
+
+  border-radius: 50%;
+  background: #22c55e;
+
+  box-shadow: 0 0 7px rgba(34, 197, 94, 0.6);
+}
+
+.closeButton {
+  position: relative;
+
+  width: 38px;
+  height: 38px;
+
+  border: 1px solid rgba(148, 163, 184, 0.1);
+  border-radius: 9px;
+
+  background: rgba(255, 255, 255, 0.025);
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.closeButton:hover {
+  background: rgba(239, 68, 68, 0.08);
+  border-color: rgba(239, 68, 68, 0.2);
+}
+
+.closeButton span {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  width: 14px;
+  height: 1px;
+
+  background: #94a3b8;
+}
+
+.closeButton span:first-child {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.closeButton span:last-child {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+/* CONTENT */
+
+.content {
+  min-height: 0;
+  flex: 1;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 285px;
+}
+
+.chat {
+  min-width: 0;
+  min-height: 0;
+
+  overflow: auto;
+
+  border-right: 1px solid rgba(148, 163, 184, 0.08);
+}
+
+.welcome {
+  min-height: 100%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 42px 28px;
+
+  text-align: center;
+}
+
+.welcomeCore {
+  position: relative;
+
+  width: 68px;
+  height: 68px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 24px;
+
+  border: 1px solid rgba(103, 232, 249, 0.16);
+  border-radius: 50%;
+
+  background: rgba(34, 211, 238, 0.035);
+
+  box-shadow:
+    0 0 35px rgba(34, 211, 238, 0.07),
+    inset 0 0 25px rgba(34, 211, 238, 0.04);
+}
+
+.welcomeCore::before {
+  content: "";
+
+  position: absolute;
+  inset: 9px;
+
+  border: 1px solid rgba(103, 232, 249, 0.15);
+  border-radius: 50%;
+}
+
+.welcomeCore span {
+  width: 10px;
+  height: 10px;
+
+  border-radius: 50%;
+
+  background: #67e8f9;
+
+  box-shadow:
+    0 0 12px rgba(103, 232, 249, 0.9),
+    0 0 30px rgba(34, 211, 238, 0.35);
+}
+
+.eyebrow {
+  color: #4f8494;
+
+  font-size: 8px;
+  font-weight: 800;
+
+  letter-spacing: 0.18em;
+}
+
+.welcome h2 {
+  margin-top: 9px;
+
+  color: #f8fafc;
+
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: clamp(25px, 3vw, 38px);
+  font-weight: 700;
+
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+
+.welcome h2 span {
+  color: #67e8f9;
+}
+
+.welcome > p {
+  max-width: 510px;
+
+  margin-top: 14px;
+
+  color: #71809a;
+
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+/* SUGGESTIONS */
+
+.suggestions {
+  width: min(570px, 100%);
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+
+  gap: 9px;
+
+  margin-top: 28px;
+}
+
+.suggestions button {
+  min-height: 46px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+
+  padding: 10px 13px;
+
+  border: 1px solid rgba(148, 163, 184, 0.1);
+  border-radius: 9px;
+
+  background: rgba(255, 255, 255, 0.025);
+
+  color: #9aa8bb;
+
+  font-size: 10px;
+  text-align: left;
+
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.suggestions button:hover {
+  transform: translateY(-2px);
+
+  border-color: rgba(103, 232, 249, 0.2);
+
+  background: rgba(34, 211, 238, 0.045);
+
+  color: #dbeafe;
+}
+
+.suggestions button span {
+  color: #67e8f9;
+}
+
+/* MESSAGES */
+
+.messages {
+  display: flex;
+  flex-direction: column;
+
+  gap: 13px;
+
+  padding: 25px;
+}
+
+.message {
+  max-width: min(75%, 650px);
+
+  padding: 12px 15px;
+
+  border: 1px solid rgba(148, 163, 184, 0.09);
+  border-radius: 12px;
+
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.userMessage {
+  align-self: flex-end;
+
+  background: rgba(34, 211, 238, 0.065);
+
+  border-color: rgba(34, 211, 238, 0.12);
+}
+
+.assistantMessage {
+  align-self: flex-start;
+}
+
+.messageRole {
+  display: block;
+
+  margin-bottom: 5px;
+
+  color: #4f8494;
+
+  font-size: 7px;
+  font-weight: 800;
+
+  letter-spacing: 0.13em;
+}
+
+.message p {
+  color: #cbd5e1;
+
+  font-size: 11px;
+  line-height: 1.65;
+}
+
+/* CONTEXT */
+
+.context {
+  min-width: 0;
+
+  padding: 22px;
+
+  background: rgba(255, 255, 255, 0.012);
+}
+
+.contextHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  padding-bottom: 18px;
+
+  border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+}
+
+.contextHeader h2 {
+  margin-top: 5px;
+
+  color: #dbe4ef;
+
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.contextIcon {
+  color: #67e8f9;
+  font-size: 15px;
+}
+
+.contextLine {
+  display: flex;
+  gap: 10px;
+
+  padding: 17px 0;
+
+  border-bottom: 1px solid rgba(148, 163, 184, 0.055);
+}
+
+.contextLine > span {
+  width: 6px;
+  height: 6px;
+
+  flex: 0 0 auto;
+
+  margin-top: 4px;
+
+  border-radius: 50%;
+
+  background: #22d3ee;
+
+  box-shadow: 0 0 8px rgba(34, 211, 238, 0.35);
+}
+
+.contextLine strong {
+  display: block;
+
+  color: #a9b7c9;
+
+  font-size: 9px;
+}
+
+.contextLine p {
+  margin-top: 4px;
+
+  color: #536177;
+
+  font-size: 8px;
+  line-height: 1.5;
+}
+
+.contextNote {
+  margin-top: 20px;
+
+  padding: 11px;
+
+  border: 1px solid rgba(99, 102, 241, 0.1);
+  border-radius: 8px;
+
+  background: rgba(99, 102, 241, 0.035);
+
+  color: #64748b;
+
+  font-size: 8px;
+  line-height: 1.6;
+}
+
+/* COMPOSER */
+
+.composer {
+  padding: 14px 18px 15px;
+
+  border-top: 1px solid rgba(148, 163, 184, 0.09);
+
+  background: rgba(5, 13, 24, 0.72);
+}
+
+.composerBox {
+  display: flex;
+  align-items: flex-end;
+
+  gap: 10px;
+
+  padding: 8px 8px 8px 14px;
+
+  border: 1px solid rgba(148, 163, 184, 0.13);
+  border-radius: 12px;
+
+  background: rgba(255, 255, 255, 0.025);
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.composerBox:focus-within {
+  border-color: rgba(34, 211, 238, 0.25);
+
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.035);
+}
+
+.composer textarea {
+  width: 100%;
+  min-width: 0;
+  max-height: 110px;
+
+  resize: none;
+
+  border: 0;
+  outline: 0;
+
+  background: transparent;
+
+  color: #e2e8f0;
+
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.composer textarea::placeholder {
+  color: #526075;
+}
+
+.sendButton {
+  width: 34px;
+  height: 34px;
+
+  flex: 0 0 auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 9px;
+
+  background: #164e63;
+
+  color: #a5f3fc;
+
+  font-size: 17px;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.sendButton:not(:disabled):hover {
+  background: #0e7490;
+  transform: translateY(-1px);
+}
+
+.sendButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.35;
+}
+
+.composerMeta {
+  display: flex;
+  gap: 6px;
+
+  margin-top: 7px;
+  padding-left: 3px;
+
+  color: #3f5067;
+
+  font-size: 7px;
+  font-weight: 700;
+
+  letter-spacing: 0.08em;
+}
+
+/* ANIMATION */
+
+@keyframes backdropIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes workspaceIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+  .workspace {
+    height: min(820px, calc(100dvh - 32px));
+  }
+
+  .content {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .context {
+    display: none;
+  }
+
+  .chat {
+    border-right: 0;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .overlay {
+    padding: 0;
+  }
+
+  .workspace {
+    width: 100%;
+    height: 100dvh;
+
+    border: 0;
+    border-radius: 0;
+  }
+
+  .backdrop {
+    display: none;
+  }
+
+  .header {
+    min-height: 68px;
+
+    padding: 0 15px;
+  }
+
+  .aiMark {
+    width: 36px;
+    height: 36px;
+  }
+
+  .welcome {
+    padding: 30px 18px;
+  }
+
+  .welcomeCore {
+    width: 58px;
+    height: 58px;
+  }
+
+  .suggestions {
+    grid-template-columns: 1fr;
+  }
+
+  .suggestions button {
+    min-height: 43px;
+  }
+
+  .messages {
+    padding: 18px 14px;
+  }
+
+  .message {
+    max-width: 88%;
+  }
+
+  .composer {
+    padding: 10px 12px;
+    padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  }
+
+  .composerMeta {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop,
+  .workspace {
+    animation: none;
+  }
+
+  .suggestions button,
+  .closeButton,
+  .composerBox,
+  .sendButton {
+    transition: none;
+  }
+}
+
+===== AssistantWorkspace.tsx =====
+"use client";
+
+import { FormEvent, useEffect, useRef, useState } from "react";
+import styles from "./AssistantWorkspace.module.css";
+
+interface AssistantWorkspaceProps {
+  open: boolean;
+  onClose: () => void;
+}
+
+interface ChatMessage {
+  id: string;
+  role: "user" | "assistant";
+  content: string;
+}
+
+const suggestions = [
+  "What's on my calendar today?",
+  "Summarize my important emails",
+  "Show my pending tasks",
+  "Search my saved knowledge",
+];
+
+export default function AssistantWorkspace({
+  open,
+  onClose,
+}: AssistantWorkspaceProps) {
+  const [message, setMessage] = useState("");
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        onClose();
+      }
+    };
+
+    document.addEventListener("keydown", handleEscape);
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    setTimeout(() => {
+      textareaRef.current?.focus();
+    }, 100);
+
+    return () => {
+      document.removeEventListener("keydown", handleEscape);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [open, onClose]);
+
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
+    const trimmed = message.trim();
+
+    if (!trimmed) return;
+
+    const userMessage: ChatMessage = {
+      id: crypto.randomUUID(),
+      role: "user",
+      content: trimmed,
+    };
+
+    setMessages((current) => [...current, userMessage]);
+    setMessage("");
+  };
+
+  const useSuggestion = (suggestion: string) => {
+    setMessage(suggestion);
+    textareaRef.current?.focus();
+  };
+
+  if (!open) {
+    return null;
+  }
+
+  return (
+    <div className={styles.overlay}>
+      <button
+        type="button"
+        className={styles.backdrop}
+        onClick={onClose}
+        aria-label="Close MASS Assistant"
+      />
+
+      <section
+        className={styles.workspace}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="mass-assistant-title"
+      >
+        <header className={styles.header}>
+          <div className={styles.identity}>
+            <div className={styles.aiMark}>
+              <span className={styles.aiCore} />
+            </div>
+
+            <div>
+              <div className={styles.titleRow}>
+                <h1 id="mass-assistant-title">MASS</h1>
+                <span className={styles.liveBadge}>
+                  <span />
+                  READY
+                </span>
+              </div>
+
+              <p>Multi-Agent Smart System</p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            className={styles.closeButton}
+            onClick={onClose}
+            aria-label="Close MASS Assistant"
+          >
+            <span />
+            <span />
+          </button>
+        </header>
+
+        <div className={styles.content}>
+          <div className={styles.chat}>
+            {messages.length === 0 ? (
+              <div className={styles.welcome}>
+                <div className={styles.welcomeCore}>
+                  <span />
+                </div>
+
+                <span className={styles.eyebrow}>
+                  INTELLIGENT WORKSPACE
+                </span>
+
+                <h2>
+                  How can I help
+                  <br />
+                  <span>you today?</span>
+                </h2>
+
+                <p>
+                  Ask MASS about your workspace, retrieve relevant
+                  context, or turn your intent into an action.
+                </p>
+
+                <div className={styles.suggestions}>
+                  {suggestions.map((suggestion) => (
+                    <button
+                      key={suggestion}
+                      type="button"
+                      onClick={() => useSuggestion(suggestion)}
+                    >
+                      <span>âœ¦</span>
+                      {suggestion}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ) : (
+              <div className={styles.messages}>
+                {messages.map((item) => (
+                  <article
+                    key={item.id}
+                    className={`${styles.message} ${
+                      item.role === "user"
+                        ? styles.userMessage
+                        : styles.assistantMessage
+                    }`}
+                  >
+                    <span className={styles.messageRole}>
+                      {item.role === "user" ? "YOU" : "MASS"}
+                    </span>
+
+                    <p>{item.content}</p>
+                  </article>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <aside className={styles.context}>
+            <div className={styles.contextHeader}>
+              <div>
+                <span className={styles.eyebrow}>CONTEXT</span>
+                <h2>Workspace intelligence</h2>
+              </div>
+
+              <span className={styles.contextIcon}>â—ˆ</span>
+            </div>
+
+            <div className={styles.contextLine}>
+              <span />
+              <div>
+                <strong>RAG & Memory</strong>
+                <p>Relevant context will appear here.</p>
+              </div>
+            </div>
+
+            <div className={styles.contextLine}>
+              <span />
+              <div>
+                <strong>Current workspace</strong>
+                <p>Context-aware assistance.</p>
+              </div>
+            </div>
+
+            <div className={styles.contextNote}>
+              MASS can use relevant workspace context through
+              RAG when the backend retrieval service is available.
+            </div>
+          </aside>
+        </div>
+
+        <form
+          className={styles.composer}
+          onSubmit={handleSubmit}
+        >
+          <div className={styles.composerBox}>
+            <textarea
+              ref={textareaRef}
+              value={message}
+              onChange={(event) => setMessage(event.target.value)}
+              placeholder="Ask MASS anything..."
+              rows={1}
+              aria-label="Ask MASS"
+              onKeyDown={(event) => {
+                if (event.key === "Enter" && !event.shiftKey) {
+                  event.preventDefault();
+                  event.currentTarget.form?.requestSubmit();
+                }
+              }}
+            />
+
+            <button
+              type="submit"
+              className={styles.sendButton}
+              disabled={!message.trim()}
+              aria-label="Send message"
+            >
+              <span>â†‘</span>
+            </button>
+          </div>
+
+          <div className={styles.composerMeta}>
+            <span>RAG CONTEXT</span>
+            <span>â€¢</span>
+            <span>AI ASSISTANCE</span>
+            <span>â€¢</span>
+            <span>ESC TO CLOSE</span>
+          </div>
+        </form>
+      </section>
+    </div>
+  );
+}
+
+===== ChatInput.tsx =====
+
+===== ChatMessage.tsx =====
+
+===== ChatWindow.tsx =====
+
+===== FloatingMASS.module.css =====
+.wrapper {
+  position: fixed;
+
+  right: clamp(16px, 2vw, 28px);
+  bottom: clamp(16px, 2vw, 28px);
+
+  z-index: 100;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* =========================================
+   BUTTON
+========================================= */
+
+.button {
+  position: relative;
+
+  width: 64px;
+  height: 64px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid rgba(103, 232, 249, 0.28);
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle at 50% 40%,
+      rgba(34, 211, 238, 0.12),
+      transparent 48%
+    ),
+    rgba(7, 16, 30, 0.94);
+
+  box-shadow:
+    0 12px 35px rgba(0, 0, 0, 0.32),
+    0 0 28px rgba(34, 211, 238, 0.08),
+    inset 0 0 20px rgba(34, 211, 238, 0.035);
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  cursor: pointer;
+
+  isolation: isolate;
+
+  transition:
+    transform 0.28s ease,
+    border-color 0.28s ease,
+    box-shadow 0.28s ease;
+}
+
+.button:hover {
+  transform: translateY(-4px) scale(1.04);
+
+  border-color: rgba(103, 232, 249, 0.55);
+
+  box-shadow:
+    0 18px 42px rgba(0, 0, 0, 0.4),
+    0 0 34px rgba(34, 211, 238, 0.16),
+    inset 0 0 24px rgba(34, 211, 238, 0.06);
+}
+
+.button:focus-visible {
+  outline: 2px solid #67e8f9;
+  outline-offset: 5px;
+}
+
+/* =========================================
+   OUTER RING
+========================================= */
+
+.outerRing {
+  position: absolute;
+
+  inset: -6px;
+
+  border: 1px solid rgba(34, 211, 238, 0.12);
+  border-radius: 50%;
+
+  animation: breathe 3.2s ease-in-out infinite;
+
+  pointer-events: none;
+}
+
+/* =========================================
+   ENERGY RING
+========================================= */
+
+.energyRing {
+  position: absolute;
+
+  inset: 8px;
+
+  border: 1px solid rgba(103, 232, 249, 0.2);
+  border-top-color: rgba(103, 232, 249, 0.7);
+  border-right-color: rgba(103, 232, 249, 0.35);
+
+  border-radius: 50%;
+
+  animation: rotate 8s linear infinite;
+
+  pointer-events: none;
+}
+
+/* =========================================
+   CORE
+========================================= */
+
+.core {
+  position: relative;
+
+  width: 25px;
+  height: 25px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(103, 232, 249, 0.22),
+      rgba(34, 211, 238, 0.04) 55%,
+      transparent 72%
+    );
+
+  box-shadow:
+    0 0 18px rgba(34, 211, 238, 0.2);
+
+  z-index: 2;
+}
+
+.coreGlow {
+  position: absolute;
+
+  width: 18px;
+  height: 18px;
+
+  border-radius: 50%;
+
+  background: rgba(34, 211, 238, 0.18);
+
+  filter: blur(7px);
+
+  animation: corePulse 2.2s ease-in-out infinite;
+}
+
+.coreDot {
+  position: relative;
+
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: #67e8f9;
+
+  box-shadow:
+    0 0 7px rgba(103, 232, 249, 0.9),
+    0 0 16px rgba(34, 211, 238, 0.55);
+}
+
+/* =========================================
+   MASS LABEL
+========================================= */
+
+.massLabel {
+  position: absolute;
+
+  bottom: 7px;
+
+  color: rgba(186, 230, 253, 0.68);
+
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 7px;
+  font-weight: 800;
+
+  letter-spacing: 0.18em;
+
+  z-index: 3;
+
+  user-select: none;
+}
+
+/* =========================================
+   SPARKS
+========================================= */
+
+.spark {
+  position: absolute;
+
+  color: rgba(103, 232, 249, 0.8);
+
+  line-height: 1;
+
+  pointer-events: none;
+}
+
+.sparkOne {
+  top: 11px;
+  right: 14px;
+
+  font-size: 7px;
+
+  animation: sparkOne 2.6s ease-in-out infinite;
+}
+
+.sparkTwo {
+  bottom: 17px;
+  left: 12px;
+
+  font-size: 9px;
+
+  opacity: 0.5;
+
+  animation: sparkTwo 3s ease-in-out infinite;
+}
+
+/* =========================================
+   TOOLTIP
+========================================= */
+
+.tooltip {
+  position: absolute;
+
+  right: 76px;
+
+  top: 50%;
+
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  min-width: 170px;
+
+  padding: 10px 12px;
+
+  border: 1px solid rgba(148, 163, 184, 0.13);
+  border-radius: 10px;
+
+  background: rgba(8, 17, 31, 0.94);
+
+  box-shadow:
+    0 15px 35px rgba(0, 0, 0, 0.3),
+    0 0 20px rgba(34, 211, 238, 0.04);
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  opacity: 0;
+  visibility: hidden;
+
+  transform:
+    translateY(-50%)
+    translateX(8px)
+    scale(0.96);
+
+  transform-origin: right center;
+
+  pointer-events: none;
+
+  transition:
+    opacity 0.2s ease,
+    visibility 0.2s ease,
+    transform 0.2s ease;
+}
+
+.tooltipVisible {
+  opacity: 1;
+  visibility: visible;
+
+  transform:
+    translateY(-50%)
+    translateX(0)
+    scale(1);
+}
+
+.tooltipIcon {
+  width: 26px;
+  height: 26px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid rgba(34, 211, 238, 0.14);
+  border-radius: 7px;
+
+  background: rgba(34, 211, 238, 0.07);
+
+  color: #67e8f9;
+
+  font-size: 12px;
+}
+
+.tooltip div {
+  display: flex;
+  flex-direction: column;
+
+  gap: 2px;
+}
+
+.tooltip strong {
+  color: #e2e8f0;
+
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.tooltip span:not(.tooltipIcon) {
+  color: #64748b;
+
+  font-size: 9px;
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(0.98);
+    opacity: 0.45;
+  }
+
+  50% {
+    transform: scale(1.04);
+    opacity: 0.9;
+  }
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes corePulse {
+  0%,
+  100% {
+    transform: scale(0.75);
+    opacity: 0.5;
+  }
+
+  50% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+}
+
+@keyframes sparkOne {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: translate(0, 0);
+  }
+
+  50% {
+    opacity: 0.9;
+    transform: translate(2px, -2px);
+  }
+}
+
+@keyframes sparkTwo {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+
+  50% {
+    opacity: 0.75;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 767px) {
+  .wrapper {
+    right: 14px;
+    bottom: calc(14px + env(safe-area-inset-bottom));
+  }
+
+  .button {
+    width: 58px;
+    height: 58px;
+  }
+
+  .tooltip {
+    right: 69px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .outerRing,
+  .energyRing,
+  .coreGlow,
+  .sparkOne,
+  .sparkTwo {
+    animation: none;
+  }
+
+  .button {
+    transition: none;
+  }
+}
+
+===== FloatingMASS.tsx =====
+"use client";
+
+import { useState } from "react";
+import styles from "./FloatingMASS.module.css";
+
+interface FloatingMASSProps {
+  onOpen?: () => void;
+}
+
+export default function FloatingMASS({
+  onOpen,
+}: FloatingMASSProps) {
+  const [hovered, setHovered] = useState(false);
+
+  const handleOpen = () => {
+    onOpen?.();
+  };
+
+  return (
+    <div className={styles.wrapper}>
+      {/* Hover information card */}
+      <div
+        className={`${styles.tooltip} ${
+          hovered ? styles.tooltipVisible : ""
+        }`}
+        aria-hidden="true"
+      >
+        <span className={styles.tooltipIcon}>âœ¦</span>
+
+        <div className={styles.tooltipContent}>
+          <strong>Ask MASS</strong>
+          <span>AI workspace assistant</span>
+        </div>
+      </div>
+
+      {/* Floating MASS button */}
+      <button
+        type="button"
+        className={styles.button}
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+        onFocus={() => setHovered(true)}
+        onBlur={() => setHovered(false)}
+        onClick={handleOpen}
+        aria-label="Open MASS AI Assistant"
+      >
+        {/* Outer breathing ring */}
+        <span
+          className={styles.outerRing}
+          aria-hidden="true"
+        />
+
+        {/* Rotating energy ring */}
+        <span
+          className={styles.energyRing}
+          aria-hidden="true"
+        />
+
+        {/* AI core */}
+        <span
+          className={styles.core}
+          aria-hidden="true"
+        >
+          <span className={styles.coreGlow} />
+          <span className={styles.coreDot} />
+        </span>
+
+        {/* Decorative particles */}
+        <span
+          className={`${styles.spark} ${styles.sparkOne}`}
+          aria-hidden="true"
+        >
+          âœ¦
+        </span>
+
+        <span
+          className={`${styles.spark} ${styles.sparkTwo}`}
+          aria-hidden="true"
+        >
+          Â·
+        </span>
+
+        {/* MASS label */}
+        <span className={styles.massLabel}>
+          MASS
+        </span>
+      </button>
+    </div>
+  );
+}
+
