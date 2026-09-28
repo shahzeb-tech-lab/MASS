@@ -1,0 +1,363 @@
+/* =========================================================
+   MASS LOGO
+   Premium Multi-Agent Smart System Identity
+   ========================================================= */
+
+:global(.mass-logo) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #06121e;
+
+  line-height: 1;
+
+  flex-shrink: 0;
+
+  box-sizing: border-box;
+}
+
+/* =========================================================
+   FULL LOGO
+   ========================================================= */
+
+:global(.mass-logo-full) {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 11px;
+
+  min-width: 0;
+
+  width: max-content;
+}
+
+/* =========================================================
+   LOGO GLYPH
+   ========================================================= */
+
+:global(.mass-logo-glyph),
+:global(.mass-logo-compact) {
+  position: relative;
+
+  display: grid;
+
+  place-items: center;
+
+  flex-shrink: 0;
+
+  overflow: hidden;
+
+  border: 1px solid
+    rgba(165, 243, 252, 0.7);
+
+  background:
+    linear-gradient(
+      145deg,
+      #a5f3fc 0%,
+      #7ee8f4 28%,
+      #22b8e6 65%,
+      #159fd3 100%
+    );
+
+  color: #06121e;
+
+  box-shadow:
+    0 8px 22px
+      rgba(34, 211, 238, 0.22),
+    inset 0 1px 0
+      rgba(255, 255, 255, 0.45);
+
+  isolation: isolate;
+}
+
+/* Subtle internal glow */
+
+:global(.mass-logo-glyph)::before,
+:global(.mass-logo-compact)::before {
+  content: "";
+
+  position: absolute;
+
+  top: -50%;
+  left: -30%;
+
+  width: 80%;
+  height: 130%;
+
+  background:
+    linear-gradient(
+      115deg,
+      transparent 20%,
+      rgba(255, 255, 255, 0.28) 50%,
+      transparent 75%
+    );
+
+  transform: rotate(14deg);
+
+  pointer-events: none;
+
+  z-index: -1;
+}
+
+/* =========================================================
+   DESKTOP GLYPH
+   ========================================================= */
+
+:global(.mass-logo-glyph) {
+  width: 42px;
+  height: 42px;
+
+  border-radius: 12px;
+}
+
+/* =========================================================
+   COMPACT GLYPH
+   ========================================================= */
+
+:global(.mass-logo-compact) {
+  width: 38px;
+  height: 38px;
+
+  border-radius: 11px;
+}
+
+/* =========================================================
+   SVG
+   ========================================================= */
+
+:global(.mass-logo svg) {
+  position: relative;
+
+  display: block;
+
+  width: 28px;
+  height: 28px;
+
+  max-width: 100%;
+  max-height: 100%;
+
+  fill: none;
+
+  stroke: currentColor;
+
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  stroke-width: 2.5;
+
+  overflow: visible;
+
+  z-index: 2;
+}
+
+/* =========================================================
+   FULL LOGO COPY
+   ========================================================= */
+
+:global(.mass-logo-copy) {
+  display: flex;
+
+  min-width: 0;
+
+  flex-direction: column;
+
+  justify-content: center;
+
+  gap: 3px;
+
+  overflow: hidden;
+}
+
+:global(.mass-logo-copy strong) {
+  display: block;
+
+  margin: 0;
+  padding: 0;
+
+  color: #f8fafc;
+
+  font-family:
+    "Plus Jakarta Sans",
+    sans-serif;
+
+  font-size: 14px;
+  font-weight: 800;
+
+  letter-spacing: 0.08em;
+
+  line-height: 1.2;
+
+  white-space: nowrap;
+}
+
+:global(.mass-logo-copy small) {
+  display: block;
+
+  margin: 0;
+
+  color: #9aabc4;
+
+  font-family:
+    "Inter",
+    sans-serif;
+
+  font-size: 9px;
+  font-weight: 600;
+
+  letter-spacing: 0.035em;
+
+  line-height: 1.2;
+
+  white-space: nowrap;
+}
+
+/* =========================================================
+   SIDEBAR
+   ========================================================= */
+
+:global(.sidebar-brand .mass-logo-full) {
+  margin-right: 20px;
+}
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 900px) {
+  :global(.mass-logo-glyph) {
+    width: 38px;
+    height: 38px;
+
+    border-radius: 11px;
+  }
+
+  :global(.mass-logo-compact) {
+    width: 34px;
+    height: 34px;
+
+    border-radius: 10px;
+  }
+
+  :global(.mass-logo svg) {
+    width: 25px;
+    height: 25px;
+  }
+
+  :global(.mass-logo-copy strong) {
+    font-size: 13px;
+  }
+
+  :global(.mass-logo-copy small) {
+    font-size: 8px;
+  }
+}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 767px) {
+  :global(.mass-logo-compact) {
+    width: 26px;
+    height: 26px;
+
+    border-radius: 8px;
+  }
+
+  :global(.mass-logo-compact svg) {
+    width: 19px;
+    height: 19px;
+  }
+
+  :global(.mass-logo-full) {
+    gap: 8px;
+  }
+
+  :global(.mass-logo-glyph) {
+    width: 32px;
+    height: 32px;
+
+    border-radius: 9px;
+  }
+
+  :global(.mass-logo-glyph svg) {
+    width: 22px;
+    height: 22px;
+  }
+
+  :global(.mass-logo-copy strong) {
+    font-size: 12px;
+  }
+
+  :global(.mass-logo-copy small) {
+    font-size: 7px;
+  }
+}
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 480px) {
+  :global(.mass-logo-compact) {
+    width: 24px;
+    height: 24px;
+
+    border-radius: 7px;
+  }
+
+  :global(.mass-logo-compact svg) {
+    width: 17px;
+    height: 17px;
+  }
+
+  :global(.mass-logo-glyph) {
+    width: 30px;
+    height: 30px;
+
+    border-radius: 8px;
+  }
+
+  :global(.mass-logo-glyph svg) {
+    width: 20px;
+    height: 20px;
+  }
+
+  :global(.mass-logo-copy strong) {
+    font-size: 11px;
+  }
+
+  :global(.mass-logo-copy small) {
+    font-size: 6.5px;
+  }
+}
+
+/* =========================================================
+   VERY SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 360px) {
+  :global(.mass-logo-compact) {
+    width: 22px;
+    height: 22px;
+
+    border-radius: 6px;
+  }
+
+  :global(.mass-logo-compact svg) {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+/* =========================================================
+   ACCESSIBILITY
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  :global(.mass-logo),
+  :global(.mass-logo svg) {
+    transition: none;
+  }
+}

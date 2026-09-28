@@ -1,0 +1,1203 @@
+/* =========================================================
+   MASS — DASHBOARD MODULE
+   Multi-Agent Smart System
+   ========================================================= */
+
+/* =========================================================
+   DASHBOARD HEADER
+   ========================================================= */
+
+.dashboard {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.dashboardHeader {
+  width: 100%;
+}
+
+.headerContent {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.headingContent {
+  min-width: 0;
+}
+
+.eyebrow {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--primary);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 0;
+  color: var(--text);
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: clamp(26px, 3vw, 36px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+
+.subtitle {
+  margin-top: 8px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.aiCommand {
+  display: flex;
+  min-width: 220px;
+  min-height: 58px;
+  align-items: center;
+  gap: 11px;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+  text-align: left;
+  text-decoration: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.aiCommand:hover {
+  border-color: var(--primary);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+.aiCommand:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.aiCommandIcon {
+  display: flex;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 17px;
+}
+
+.aiCommandText {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.aiCommandText strong {
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.aiCommandText small {
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.aiCommandShortcut {
+  flex-shrink: 0;
+  padding: 4px 6px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  color: var(--text-muted);
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+/* =========================================================
+   DASHBOARD GRIDS
+   ========================================================= */
+
+.primaryGrid,
+.secondaryGrid,
+.aiGrid {
+  display: grid;
+  gap: 24px;
+}
+
+.primaryGrid,
+.secondaryGrid,
+.aiGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* =========================================================
+   DAILY BRIEFING
+   ========================================================= */
+
+.briefingCard {
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.briefingHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 20px 22px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.briefingTitleGroup {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 12px;
+}
+
+.briefingIcon {
+  display: flex;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(21, 159, 211, 0.18);
+  border-radius: 11px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 18px;
+}
+
+.sectionEyebrow {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--primary);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.sectionTitle {
+  color: var(--text);
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.liveIndicator {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text-secondary);
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.liveDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--success);
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.1);
+}
+
+.briefingBody {
+  padding: 20px 22px 10px;
+}
+
+.briefingPlaceholder {
+  max-width: 760px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.briefingSections {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  margin-top: 8px;
+  border-top: 1px solid var(--border-soft);
+}
+
+.briefingItem {
+  display: flex;
+  min-width: 0;
+  gap: 10px;
+  padding: 17px 18px;
+}
+
+.briefingItem + .briefingItem {
+  border-left: 1px solid var(--border-soft);
+}
+
+.briefingItemIcon {
+  display: flex;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: var(--surface-soft);
+  color: var(--primary);
+  font-size: 13px;
+}
+
+.briefingItem div {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.briefingItem strong {
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.briefingItem span:not(.briefingItemIcon) {
+  color: var(--text-muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* =========================================================
+   OVERVIEW / STATS
+   ========================================================= */
+
+.overviewSection {
+  width: 100%;
+}
+
+.sectionHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.statCard {
+  min-width: 0;
+  padding: 17px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.statCard:hover {
+  border-color: rgba(21, 159, 211, 0.35);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+.statTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.statIcon {
+  display: flex;
+  width: 34px;
+  height: 34px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 14px;
+}
+
+.statStatus {
+  padding: 4px 7px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text-muted);
+  font-size: 8px;
+  font-weight: 600;
+}
+
+.statContent {
+  margin-top: 17px;
+}
+
+.statValue {
+  display: block;
+  color: var(--text);
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 25px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.statContent h3 {
+  margin-top: 9px;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.statContent p {
+  margin-top: 4px;
+  color: var(--text-muted);
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.dashboardDataNotice {
+  margin-top: 10px;
+  color: var(--text-muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* =========================================================
+   COMMON PANELS
+   ========================================================= */
+
+.panel {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.panelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.panelAction {
+  flex-shrink: 0;
+  color: var(--primary);
+  font-size: 10px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.panelAction:hover {
+  color: var(--primary-hover);
+  text-decoration: underline;
+}
+
+.emptyState {
+  display: flex;
+  min-height: 190px;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  padding: 25px;
+}
+
+.emptyIcon {
+  display: flex;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 11px;
+  background: var(--surface-soft);
+  color: var(--text-muted);
+  font-size: 18px;
+}
+
+.emptyContent {
+  max-width: 310px;
+}
+
+.emptyContent h3 {
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.emptyContent p {
+  margin-top: 5px;
+  color: var(--text-muted);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+/* =========================================================
+   RAG & MEMORY
+   ========================================================= */
+
+.ragContent {
+  padding: 20px;
+}
+
+.ragStatus {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+}
+
+.ragStatusIcon {
+  display: flex;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(99, 102, 241, 0.18);
+  border-radius: 10px;
+  background: rgba(99, 102, 241, 0.08);
+  color: var(--purple);
+  font-size: 17px;
+}
+
+.ragStatusText {
+  min-width: 0;
+}
+
+.ragStatusLabel {
+  display: block;
+  color: var(--text-muted);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.ragStatusText strong {
+  display: block;
+  margin-top: 4px;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ragStatusText p {
+  max-width: 460px;
+  margin-top: 5px;
+  color: var(--text-secondary);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.ragFeatures {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid var(--border-soft);
+}
+
+.ragFeature {
+  display: flex;
+  min-width: 0;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 9px 0;
+  color: var(--text-secondary);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.ragFeature > span:first-child {
+  display: flex;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 11px;
+}
+
+.ragFeature > span:last-child {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ragFeature small {
+  color: var(--text-muted);
+  font-size: 8px;
+}
+
+/* =========================================================
+   PRIORITY INBOX
+   ========================================================= */
+
+.priorityList {
+  display: flex;
+  flex-direction: column;
+}
+
+.priorityItem {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 15px 18px;
+  border-bottom: 1px solid var(--border-soft);
+  transition: background-color 0.2s ease;
+}
+
+.priorityItem:last-child {
+  border-bottom: 0;
+}
+
+.priorityItem:hover {
+  background: var(--surface-hover);
+}
+
+.priorityIndicator {
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  margin-top: 6px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+.priorityIndicator[data-priority="high"] {
+  background: var(--danger);
+}
+
+.priorityIndicator[data-priority="medium"] {
+  background: var(--warning);
+}
+
+.priorityContent {
+  min-width: 0;
+  flex: 1;
+}
+
+.priorityTop {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.priorityTop strong {
+  overflow: hidden;
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.priorityTop time {
+  flex-shrink: 0;
+  color: var(--text-muted);
+  font-size: 9px;
+}
+
+.priorityContent h3 {
+  overflow: hidden;
+  margin-top: 4px;
+  color: var(--text-secondary);
+  font-size: 10px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.priorityContent p {
+  overflow: hidden;
+  margin-top: 4px;
+  color: var(--text-muted);
+  font-size: 9px;
+  line-height: 1.5;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.priorityBadge {
+  flex-shrink: 0;
+  padding: 3px 6px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text-muted);
+  font-size: 8px;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.priority-high {
+  border-color: rgba(220, 38, 38, 0.2);
+  color: var(--danger);
+}
+
+.priority-medium {
+  border-color: rgba(217, 119, 6, 0.2);
+  color: var(--warning);
+}
+
+.priority-normal {
+  border-color: var(--border);
+  color: var(--text-muted);
+}
+
+/* =========================================================
+   TASKS
+   ========================================================= */
+
+.dashboardTaskList {
+  display: flex;
+  flex-direction: column;
+}
+
+.dashboardTaskItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 13px 18px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.dashboardTaskItem:last-child {
+  border-bottom: 0;
+}
+
+.taskCheckbox {
+  display: flex;
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--surface);
+}
+
+.dashboardTaskContent {
+  min-width: 0;
+  flex: 1;
+}
+
+.dashboardTaskTitle {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.dashboardTaskTitle h3 {
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.dashboardTaskContent > p {
+  margin-top: 4px;
+  color: var(--text-secondary);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.dashboardTaskMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-top: 6px;
+}
+
+.dashboardTaskMeta span {
+  color: var(--text-muted);
+  font-size: 9px;
+}
+
+.taskPriority {
+  padding: 3px 7px;
+  border-radius: 999px;
+  font-size: 8px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.taskPriorityLow {
+  background: rgba(100, 116, 139, 0.1);
+  color: var(--text-secondary);
+}
+
+.taskPriorityMedium {
+  background: rgba(217, 119, 6, 0.1);
+  color: var(--warning);
+}
+
+.taskPriorityHigh,
+.taskPriorityUrgent {
+  background: rgba(220, 38, 38, 0.1);
+  color: var(--danger);
+}
+
+/* =========================================================
+   AUTOMATIONS
+   ========================================================= */
+
+.dashboardAutomationList {
+  display: flex;
+  flex-direction: column;
+}
+
+.dashboardAutomationItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 18px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.dashboardAutomationItem:last-child {
+  border-bottom: 0;
+}
+
+.dashboardAutomationIcon {
+  display: flex;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 14px;
+}
+
+.dashboardAutomationContent {
+  min-width: 0;
+  flex: 1;
+}
+
+.dashboardAutomationTitle {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dashboardAutomationTitle h3 {
+  overflow: hidden;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 750;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.automationStatus {
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: rgba(22, 163, 74, 0.1);
+  color: var(--success);
+  font-size: 8px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.dashboardAutomationMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+  margin-top: 5px;
+}
+
+.dashboardAutomationMeta span {
+  color: var(--text-muted);
+  font-size: 9px;
+}
+
+/* =========================================================
+   NOTIFICATIONS
+   ========================================================= */
+
+.dashboardNotificationList {
+  display: flex;
+  flex-direction: column;
+}
+
+.dashboardNotificationItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px 18px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.dashboardNotificationItem:last-child {
+  border-bottom: 0;
+}
+
+.notificationIcon {
+  display: flex;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  background: var(--surface-soft);
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.notificationTypeInfo {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.notificationTypeSuccess {
+  background: rgba(22, 163, 74, 0.1);
+  color: var(--success);
+}
+
+.notificationTypeWarning {
+  background: rgba(217, 119, 6, 0.1);
+  color: var(--warning);
+}
+
+.notificationTypeError {
+  background: rgba(220, 38, 38, 0.1);
+  color: var(--danger);
+}
+
+.notificationTypeAi {
+  background: rgba(99, 102, 241, 0.1);
+  color: var(--purple);
+}
+
+.dashboardNotificationContent {
+  min-width: 0;
+  flex: 1;
+}
+
+.dashboardNotificationTitle {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.dashboardNotificationTitle h3 {
+  overflow: hidden;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dashboardNotificationContent p {
+  margin-top: 4px;
+  color: var(--text-secondary);
+  font-size: 10px;
+  line-height: 1.55;
+}
+
+.unreadNotification .dashboardNotificationTitle h3 {
+  font-weight: 800;
+}
+
+.unreadNotificationDot {
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+/* =========================================================
+   RECENT ACTIVITY
+   ========================================================= */
+
+.activityEmpty {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 150px;
+  padding: 22px;
+}
+
+.activityList {
+  display: flex;
+  flex-direction: column;
+}
+
+.activityItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border-soft);
+  transition: background-color 0.2s ease;
+}
+
+.activityItem:last-child {
+  border-bottom: 0;
+}
+
+.activityItem:hover {
+  background: var(--surface-hover);
+}
+
+.activityIcon {
+  display: flex;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 13px;
+}
+
+.activityContent {
+  min-width: 0;
+  flex: 1;
+}
+
+.activityContent strong {
+  display: block;
+  overflow: hidden;
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.activityContent p {
+  overflow: hidden;
+  margin-top: 3px;
+  color: var(--text-muted);
+  font-size: 9px;
+  line-height: 1.45;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.activityTime {
+  flex-shrink: 0;
+  color: var(--text-muted);
+  font-size: 9px;
+}
+
+/* =========================================================
+   RESPONSIVE — TABLET
+   ========================================================= */
+
+@media (max-width: 1100px) {
+  .statsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .briefingSections {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .briefingItem:nth-child(3),
+  .briefingItem:nth-child(4) {
+    border-top: 1px solid var(--border-soft);
+  }
+
+  .briefingItem:nth-child(3) {
+    border-left: 0;
+  }
+
+  .ragFeatures {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* =========================================================
+   RESPONSIVE — MOBILE / FOLDABLE
+   ========================================================= */
+
+@media (max-width: 900px) {
+  .headerContent {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .aiCommand {
+    width: 100%;
+  }
+
+  .primaryGrid,
+  .secondaryGrid,
+  .aiGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .dashboard {
+    gap: 18px;
+  }
+
+  .title {
+    font-size: 26px;
+  }
+
+  .subtitle {
+    font-size: 12px;
+  }
+
+  .aiCommand {
+    min-width: 0;
+  }
+
+  .briefingHeader {
+    align-items: flex-start;
+    padding: 17px;
+  }
+
+  .briefingBody {
+    padding: 17px 17px 8px;
+  }
+
+  .briefingSections {
+    grid-template-columns: 1fr;
+  }
+
+  .briefingItem,
+  .briefingItem:nth-child(3),
+  .briefingItem:nth-child(4) {
+    border-top: 1px solid var(--border-soft);
+    border-left: 0;
+  }
+
+  .briefingItem:first-child {
+    border-top: 0;
+  }
+
+  .statsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .statCard {
+    padding: 15px;
+  }
+
+  .panelHeader {
+    padding: 16px;
+  }
+
+  .emptyState {
+    min-height: 160px;
+    padding: 20px 16px;
+  }
+
+  .ragContent {
+    padding: 17px;
+  }
+
+  .ragFeatures {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .priorityItem {
+    padding: 14px 16px;
+  }
+
+  .priorityBadge {
+    display: none;
+  }
+
+  .priorityTop {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .priorityTop time {
+    font-size: 8px;
+  }
+
+  .dashboardTaskItem,
+  .dashboardAutomationItem,
+  .dashboardNotificationItem,
+  .activityItem {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .activityTime {
+    display: none;
+  }
+}
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .aiCommand,
+  .statCard,
+  .priorityItem,
+  .activityItem {
+    transition: none;
+  }
+}

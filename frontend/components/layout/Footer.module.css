@@ -1,0 +1,419 @@
+.footer {
+  position: relative;
+
+  width: 100%;
+  overflow: hidden;
+
+  margin-top: auto;
+
+  background:
+    radial-gradient(
+      circle at 18% 15%,
+      rgba(34, 211, 238, 0.055),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 82% 85%,
+      rgba(99, 102, 241, 0.05),
+      transparent 30%
+    ),
+    #08111f;
+
+  border-top: 1px solid rgba(148, 163, 184, 0.1);
+
+  color: #cbd5e1;
+}
+
+/* =========================================
+   SUBTLE GLOW
+========================================= */
+
+.glow {
+  position: absolute;
+
+  top: -100px;
+  left: 50%;
+
+  width: 420px;
+  height: 160px;
+
+  border-radius: 50%;
+
+  background: rgba(34, 211, 238, 0.055);
+
+  filter: blur(55px);
+
+  transform: translateX(-50%);
+
+  pointer-events: none;
+}
+
+/* =========================================
+   INNER
+========================================= */
+
+.inner {
+  position: relative;
+
+  width: 100%;
+  max-width: 1440px;
+
+  margin: 0 auto;
+
+  padding: 48px 42px 22px;
+}
+
+/* =========================================
+   TOP
+========================================= */
+
+.top {
+  display: flex;
+
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 70px;
+}
+
+/* =========================================
+   BRAND
+========================================= */
+
+.brandBlock {
+  width: min(100%, 390px);
+}
+
+.logo {
+  display: inline-flex;
+
+  align-items: center;
+  gap: 10px;
+
+  color: #f8fafc;
+
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+
+  letter-spacing: 0.12em;
+
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.logo:hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
+}
+
+.description {
+  max-width: 365px;
+
+  margin-top: 17px;
+
+  color: #7f8da5;
+
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* =========================================
+   SYSTEM STATUS
+========================================= */
+
+.status {
+  display: inline-flex;
+
+  align-items: center;
+  gap: 8px;
+
+  margin-top: 20px;
+
+  padding: 7px 10px;
+
+  border: 1px solid rgba(34, 211, 238, 0.12);
+  border-radius: 8px;
+
+  background: rgba(34, 211, 238, 0.045);
+
+  color: #8292aa;
+
+  font-size: 9px;
+  font-weight: 600;
+
+  letter-spacing: 0.04em;
+}
+
+.statusDot {
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+
+  background: #22c55e;
+
+  box-shadow:
+    0 0 0 3px rgba(34, 197, 94, 0.08),
+    0 0 10px rgba(34, 197, 94, 0.3);
+}
+
+.statusDivider {
+  width: 1px;
+  height: 12px;
+
+  background: rgba(148, 163, 184, 0.16);
+}
+
+/* =========================================
+   LINK AREA
+========================================= */
+
+.linksArea {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(120px, 1fr));
+
+  gap: 55px;
+
+  min-width: 440px;
+}
+
+.linkGroup {
+  display: flex;
+
+  flex-direction: column;
+  align-items: flex-start;
+
+  gap: 11px;
+}
+
+.groupTitle {
+  margin-bottom: 5px;
+
+  color: #64748b;
+
+  font-size: 9px;
+  font-weight: 700;
+
+  letter-spacing: 0.14em;
+}
+
+.linkGroup a {
+  position: relative;
+
+  color: #8d9bb0;
+
+  font-size: 11px;
+  font-weight: 500;
+
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.linkGroup a:hover {
+  color: #67e8f9;
+  transform: translateX(3px);
+}
+
+.linkGroup a:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+  border-radius: 3px;
+}
+
+/* =========================================
+   DIVIDER
+========================================= */
+
+.divider {
+  width: 100%;
+  height: 1px;
+
+  margin-top: 42px;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(148, 163, 184, 0.14) 15%,
+      rgba(148, 163, 184, 0.14) 85%,
+      transparent
+    );
+}
+
+/* =========================================
+   BOTTOM
+========================================= */
+
+.bottom {
+  display: flex;
+
+  min-height: 54px;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  padding-top: 18px;
+}
+
+.copyright {
+  display: flex;
+
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 8px;
+
+  color: #536177;
+
+  font-size: 9px;
+  font-weight: 500;
+}
+
+.dot {
+  color: #334155;
+}
+
+.tagline {
+  display: flex;
+
+  align-items: center;
+  gap: 5px;
+
+  color: #56657b;
+
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.tagline strong {
+  color: #67e8f9;
+
+  font-weight: 700;
+}
+
+/* =========================================
+   LARGE DESKTOP
+========================================= */
+
+@media (min-width: 1600px) {
+  .inner {
+    padding-right: 60px;
+    padding-left: 60px;
+  }
+}
+
+/* =========================================
+   LAPTOP
+========================================= */
+
+@media (max-width: 1100px) {
+  .inner {
+    padding: 42px 30px 20px;
+  }
+
+  .top {
+    gap: 40px;
+  }
+
+  .linksArea {
+    min-width: 400px;
+    gap: 32px;
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+  .top {
+    flex-direction: column;
+    gap: 36px;
+  }
+
+  .brandBlock {
+    width: 100%;
+  }
+
+  .linksArea {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 640px) {
+  .inner {
+    padding: 36px 20px 18px;
+  }
+
+  .linksArea {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 30px 20px;
+  }
+
+  .divider {
+    margin-top: 34px;
+  }
+
+  .bottom {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .tagline {
+    order: -1;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 400px) {
+  .inner {
+    padding-right: 15px;
+    padding-left: 15px;
+  }
+
+  .linksArea {
+    grid-template-columns: 1fr 1fr;
+
+    gap: 26px 14px;
+  }
+
+  .description {
+    font-size: 11px;
+  }
+
+  .status {
+    font-size: 8px;
+  }
+
+  .copyright {
+    font-size: 8px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .logo,
+  .linkGroup a {
+    transition: none;
+  }
+}

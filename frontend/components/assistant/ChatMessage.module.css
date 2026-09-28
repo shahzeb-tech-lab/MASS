@@ -1,0 +1,159 @@
+.message {
+  width: fit-content;
+  max-width: min(82%, 720px);
+
+  padding: 13px 16px;
+  margin-bottom: 14px;
+
+  border: 1px solid var(--border);
+  border-radius: 16px;
+
+  overflow-wrap: anywhere;
+  word-break: break-word;
+
+  box-sizing: border-box;
+
+  animation: messageIn 0.22s ease both;
+}
+
+.userMessage {
+  margin-left: auto;
+
+  border-bottom-right-radius: 5px;
+
+  background: var(--primary-soft);
+
+  border-color: color-mix(
+    in srgb,
+    var(--primary) 22%,
+    var(--border)
+  );
+}
+
+.assistantMessage {
+  margin-right: auto;
+
+  border-bottom-left-radius: 5px;
+
+  background: var(--surface-soft);
+}
+
+.messageHeader {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 16px;
+
+  margin-bottom: 7px;
+}
+
+.role {
+  color: var(--primary);
+
+  font-size: 11px;
+  font-weight: 800;
+
+  letter-spacing: 0.08em;
+
+  text-transform: uppercase;
+}
+
+.time {
+  flex-shrink: 0;
+
+  color: var(--text-muted);
+
+  font-size: 10px;
+
+  white-space: nowrap;
+}
+
+.content {
+  color: var(--text);
+
+  font-size: 14px;
+
+  line-height: 1.7;
+
+  white-space: pre-wrap;
+
+  overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+  .message {
+    max-width: 92%;
+
+    padding: 12px 14px;
+
+    border-radius: 14px;
+  }
+
+  .content {
+    font-size: 13px;
+
+    line-height: 1.65;
+  }
+}
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 420px) {
+  .message {
+    max-width: 96%;
+
+    padding: 11px 13px;
+  }
+
+  .messageHeader {
+    gap: 10px;
+  }
+
+  .role {
+    font-size: 10px;
+  }
+
+  .time {
+    font-size: 9px;
+  }
+
+  .content {
+    font-size: 12px;
+
+    line-height: 1.6;
+  }
+}
+
+/* =========================================================
+   ANIMATION
+========================================================= */
+
+@keyframes messageIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .message {
+    animation: none;
+  }
+}

@@ -1,0 +1,1862 @@
+/* =========================================================
+   MASS HEADER
+   FINAL RESPONSIVE VERSION
+
+   DESKTOP
+   [LOGO] MASS — Multi-Agent Smart System
+               One System. Every Task. Smarter.
+
+   MOBILE
+             [LOGO]
+              MASS
+   ========================================================= */
+
+.header {
+  position: fixed;
+  top: 0;
+  right: 0;
+
+  left: var(
+    --current-sidebar-width,
+    var(--sidebar-width, 260px)
+  );
+
+  z-index: 1000;
+
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr)
+    auto
+    minmax(0, 1fr);
+
+  align-items: center;
+
+  width: auto;
+  height: var(--header-height, 78px);
+
+  padding: 0 24px;
+
+  overflow: visible;
+
+  background: linear-gradient(
+    135deg,
+    #0b1730 0%,
+    #10264a 55%,
+    #0d3150 100%
+  );
+
+  border-bottom: 1px solid
+    rgba(255, 255, 255, 0.12);
+
+  box-shadow:
+    0 8px 28px
+    rgba(11, 23, 48, 0.2);
+
+  transition:
+    left 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+/* =========================================================
+   AMBIENT
+   ========================================================= */
+
+.ambientGlow {
+  position: absolute;
+
+  top: -90px;
+  right: 18%;
+
+  width: 280px;
+  height: 180px;
+
+  background:
+    rgba(34, 184, 230, 0.12);
+
+  border-radius: 50%;
+
+  filter: blur(60px);
+
+  pointer-events: none;
+}
+
+.ambientLine {
+  position: absolute;
+
+  right: 0;
+  bottom: 0;
+  left: 0;
+
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(34, 184, 230, 0.5),
+    transparent
+  );
+
+  pointer-events: none;
+}
+
+/* =========================================================
+   LEFT
+   ========================================================= */
+
+.left {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+
+  min-width: 0;
+
+  z-index: 30;
+}
+
+.compactBrand {
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+}
+
+.wordmark {
+  color: #ffffff;
+
+  font-family:
+    "Plus Jakarta Sans",
+    "Inter",
+    sans-serif;
+
+  font-size: 16px;
+  font-weight: 800;
+
+  line-height: 1;
+
+  letter-spacing: 0.08em;
+}
+
+/* =========================================================
+   MOBILE MENU
+   ========================================================= */
+
+.mobileMenuButton {
+  display: none;
+
+  align-items: center;
+  justify-content: center;
+
+  width: 40px;
+  height: 40px;
+
+  padding: 0;
+
+  color: #ffffff;
+
+  background:
+    rgba(255, 255, 255, 0.06);
+
+  border: 1px solid
+    rgba(255, 255, 255, 0.14);
+
+  border-radius: 10px;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.mobileMenuButton svg {
+  display: block;
+
+  width: 20px;
+  height: 20px;
+}
+
+.mobileMenuButton:hover {
+  background:
+    rgba(34, 184, 230, 0.12);
+
+  border-color:
+    rgba(34, 184, 230, 0.45);
+}
+
+.mobileMenuButton:active {
+  transform: scale(0.94);
+}
+
+/* =========================================================
+   CENTER BRAND
+   ========================================================= */
+
+.centerBrand {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  width: max-content;
+
+  color: #ffffff;
+
+  z-index: 20;
+}
+
+/* =========================================================
+   DESKTOP MAIN ROW
+
+   [LOGO] MASS — Multi-Agent Smart System
+   ========================================================= */
+
+.centerBrandMain {
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  margin: 0;
+  padding: 0;
+
+  white-space: nowrap;
+}
+
+/* =========================================================
+   LOGO
+   ========================================================= */
+
+.centerLogoWrap {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 38px;
+  height: 38px;
+
+  margin: 0;
+  padding: 0;
+
+  flex: 0 0 38px;
+}
+
+.logoAura {
+  position: absolute;
+
+  inset: -6px;
+
+  background:
+    rgba(34, 184, 230, 0.14);
+
+  border-radius: 50%;
+
+  filter: blur(5px);
+
+  pointer-events: none;
+}
+
+.centerLogo {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 38px;
+  height: 38px;
+
+  margin: 0;
+  padding: 0;
+
+  z-index: 2;
+}
+
+.centerLogo svg,
+.centerLogo img {
+  display: block;
+
+  max-width: 100%;
+  max-height: 100%;
+}
+
+/* =========================================================
+   MASS
+   ========================================================= */
+
+.centerMass {
+  display: block;
+
+  margin: 0;
+  padding: 0;
+
+  color: #ffffff;
+
+  font-family:
+    "Plus Jakarta Sans",
+    "Inter",
+    sans-serif;
+
+  font-size: 17px;
+  font-weight: 800;
+
+  line-height: 1;
+
+  letter-spacing: 0.08em;
+
+  white-space: nowrap;
+}
+
+/* =========================================================
+   SEPARATOR
+   ========================================================= */
+
+.centerSeparator {
+  display: block;
+
+  margin: 0 1px;
+  padding: 0;
+
+  color: #53c9ef;
+
+  font-family: "Inter", sans-serif;
+
+  font-size: 14px;
+  font-weight: 500;
+
+  line-height: 1;
+
+  white-space: nowrap;
+}
+
+/* =========================================================
+   FULL NAME
+   ========================================================= */
+
+.centerTitle {
+  display: block;
+
+  margin: 0;
+  padding: 0;
+
+  color:
+    rgba(255, 255, 255, 0.88);
+
+  font-family: "Inter", sans-serif;
+
+  font-size: 12px;
+  font-weight: 600;
+
+  line-height: 1;
+
+  letter-spacing: 0.01em;
+
+  white-space: nowrap;
+}
+
+/* =========================================================
+   TAGLINE
+   ========================================================= */
+
+.centerTagline {
+  display: block;
+
+  margin: 5px 0 0;
+  padding: 0;
+
+  color: #53c9ef;
+
+  font-family: "Inter", sans-serif;
+
+  font-size: 9px;
+  font-weight: 500;
+
+  line-height: 1;
+
+  letter-spacing: 0.04em;
+
+  white-space: nowrap;
+}
+
+/* =========================================================
+   RIGHT
+   ========================================================= */
+
+.right {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  gap: 8px;
+
+  min-width: 0;
+
+  z-index: 30;
+}
+
+/* =========================================================
+   ICON BUTTON
+   ========================================================= */
+
+.iconButton {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 38px;
+  height: 38px;
+
+  padding: 0;
+
+  flex: 0 0 38px;
+
+  color: #ffffff;
+
+  background:
+    rgba(255, 255, 255, 0.055);
+
+  border: 1px solid
+    rgba(255, 255, 255, 0.13);
+
+  border-radius: 10px;
+
+  cursor: pointer;
+
+  transition:
+    color 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.iconButton svg {
+  display: block;
+
+  width: 18px;
+  height: 18px;
+
+  flex-shrink: 0;
+}
+
+.iconButton:hover {
+  color: #53c9ef;
+
+  background:
+    rgba(34, 184, 230, 0.1);
+
+  border-color:
+    rgba(34, 184, 230, 0.42);
+
+  transform: translateY(-1px);
+}
+
+.iconButton:active {
+  transform: scale(0.94);
+}
+
+/* =========================================================
+   THEME ICON
+   ========================================================= */
+
+.sunIcon {
+  display: block;
+}
+
+.moonIcon {
+  display: none;
+}
+
+/* =========================================================
+   NOTIFICATION SYSTEM
+   ========================================================= */
+
+.notificationWrapper {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.notificationActive {
+  border-color: rgba(126, 232, 244, 0.7);
+  background: rgba(34, 211, 238, 0.1);
+  color: #7ee8f4;
+}
+
+.notificationBadge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 2px solid var(--surface);
+  border-radius: 999px;
+
+  background: #ef4444;
+  color: #ffffff;
+
+  font-size: 8px;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.notificationPanel {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+
+  width: min(390px, calc(100vw - 28px));
+  max-height: min(620px, calc(100vh - 110px));
+
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
+
+  border: 1px solid var(--border);
+  border-radius: 18px;
+
+  background: var(--surface);
+
+  box-shadow:
+    0 24px 70px rgba(15, 23, 42, 0.18),
+    0 8px 30px rgba(15, 23, 42, 0.08);
+
+  z-index: 1200;
+
+  animation: notificationPanelIn 0.18s ease-out;
+}
+
+.dark .notificationPanel {
+  box-shadow:
+    0 26px 80px rgba(0, 0, 0, 0.48),
+    0 8px 30px rgba(0, 0, 0, 0.28);
+}
+
+@keyframes notificationPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.notificationPanelHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+
+  padding: 18px;
+
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.notificationEyebrow {
+  display: block;
+  margin-bottom: 4px;
+
+  color: var(--text-muted);
+
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.notificationPanelHeader h3 {
+  margin: 0;
+
+  font-size: 17px;
+  line-height: 1.25;
+}
+
+.notificationHeaderActions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.markAllButton {
+  min-height: 30px;
+  padding: 0 10px;
+
+  border: 1px solid var(--border);
+  border-radius: 8px;
+
+  background: var(--surface-soft);
+  color: var(--primary);
+
+  font-size: 10px;
+  font-weight: 700;
+
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.markAllButton:hover:not(:disabled) {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.refreshNotificationButton {
+  width: 30px;
+  height: 30px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid var(--border);
+  border-radius: 8px;
+
+  background: var(--surface-soft);
+  color: var(--text-secondary);
+
+  transition:
+    color var(--transition-fast),
+    background-color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.refreshNotificationButton:hover:not(:disabled) {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.refreshingIcon {
+  animation: notificationSpin 0.8s linear infinite;
+}
+
+.notificationPanelSummary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 9px 18px;
+
+  background: var(--surface-soft);
+
+  color: var(--text-muted);
+
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.notificationPanelBody {
+  min-height: 120px;
+  overflow-y: auto;
+}
+
+.notificationDropdownList {
+  display: flex;
+  flex-direction: column;
+}
+
+.notificationDropdownItem {
+  position: relative;
+
+  width: 100%;
+  min-width: 0;
+
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  align-items: flex-start;
+  gap: 10px;
+
+  padding: 13px 16px;
+
+  border-bottom: 1px solid var(--border-soft);
+
+  background: transparent;
+  color: var(--text);
+
+  text-align: left;
+
+  transition:
+    background-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.notificationDropdownItem:hover:not(:disabled) {
+  background: var(--surface-hover);
+}
+
+.notificationDropdownItem:disabled {
+  cursor: wait;
+}
+
+.notificationUnread {
+  background: var(--primary-soft);
+}
+
+.notificationUnread:hover:not(:disabled) {
+  background: var(--primary-soft);
+}
+
+.notificationTypeIcon {
+  width: 34px;
+  height: 34px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border: 1px solid currentColor;
+  border-radius: 10px;
+
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.notificationInfo {
+  color: #2563eb;
+  background: rgba(37, 99, 235, 0.09);
+}
+
+.notificationSuccess {
+  color: #16a34a;
+  background: rgba(22, 163, 74, 0.09);
+}
+
+.notificationWarning {
+  color: #d97706;
+  background: rgba(217, 119, 6, 0.1);
+}
+
+.notificationError {
+  color: #dc2626;
+  background: rgba(220, 38, 38, 0.09);
+}
+
+.notificationAi {
+  color: #7c3aed;
+  background: rgba(124, 58, 237, 0.09);
+}
+
+.notificationApproval {
+  color: #0891b2;
+  background: rgba(8, 145, 178, 0.09);
+}
+
+.notificationCalendar {
+  color: #2563eb;
+  background: rgba(37, 99, 235, 0.09);
+}
+
+.notificationAutomation {
+  color: #9333ea;
+  background: rgba(147, 51, 234, 0.09);
+}
+
+.notificationDropdownCopy {
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.notificationDropdownTitle {
+  overflow: hidden;
+
+  color: var(--text);
+
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.35;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.notificationDropdownDetail {
+  display: -webkit-box;
+  overflow: hidden;
+
+  color: var(--text-secondary);
+
+  font-size: 10px;
+  line-height: 1.45;
+
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.notificationDropdownMeta {
+  margin-top: 2px;
+
+  color: var(--text-muted);
+
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.notificationUnreadDot {
+  width: 7px;
+  height: 7px;
+
+  margin-top: 5px;
+
+  border-radius: 50%;
+
+  background: var(--primary);
+
+  box-shadow:
+    0 0 0 3px var(--primary-soft);
+}
+
+.notificationActionIcon {
+  align-self: center;
+  flex-shrink: 0;
+
+  color: var(--text-muted);
+}
+
+.notificationPanelState {
+  min-height: 190px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+
+  gap: 6px;
+
+  padding: 28px 20px;
+
+  text-align: center;
+}
+
+.notificationPanelState strong {
+  color: var(--text);
+  font-size: 12px;
+}
+
+.notificationPanelState > span:not(.notificationLoader) {
+  max-width: 270px;
+
+  color: var(--text-secondary);
+
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.notificationLoader {
+  width: 26px;
+  height: 26px;
+
+  margin-bottom: 5px;
+
+  border: 2px solid var(--border);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+
+  animation: notificationSpin 0.7s linear infinite;
+}
+
+@keyframes notificationSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.notificationEmptyIcon {
+  width: 38px;
+  height: 38px;
+
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 4px;
+
+  border: 1px solid rgba(22, 163, 74, 0.25);
+  border-radius: 12px;
+
+  background: rgba(22, 163, 74, 0.08);
+  color: var(--success);
+
+  font-size: 16px !important;
+  font-weight: 800;
+}
+
+.notificationRetry {
+  min-height: 30px;
+
+  margin-top: 7px;
+  padding: 0 11px;
+
+  border: 1px solid var(--border);
+  border-radius: 8px;
+
+  background: var(--surface-soft);
+  color: var(--primary);
+
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.notificationRetry:hover {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.notificationPanelFooter {
+  padding: 10px 12px;
+
+  border-top: 1px solid var(--border-soft);
+
+  background: var(--surface);
+}
+
+.viewAllNotifications {
+  width: 100%;
+  min-height: 34px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 10px;
+
+  border-radius: 9px;
+
+  background: transparent;
+  color: var(--primary);
+
+  font-size: 10px;
+  font-weight: 700;
+
+  transition:
+    background-color var(--transition-fast),
+    padding var(--transition-fast);
+}
+
+.viewAllNotifications:hover {
+  background: var(--primary-soft);
+  padding-left: 12px;
+  padding-right: 8px;
+}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 640px) {
+  .notificationPanel {
+    position: fixed;
+
+    top: calc(var(--header-height, 68px) + 8px);
+    right: 10px;
+    left: 10px;
+
+    width: auto;
+    max-height: calc(100vh - 88px);
+
+    border-radius: 16px;
+  }
+
+  .notificationPanelHeader {
+    padding: 15px;
+  }
+
+  .notificationPanelSummary {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  .notificationDropdownItem {
+    padding: 12px 14px;
+  }
+}
+
+@media (max-width: 380px) {
+  .notificationPanelHeader {
+    gap: 8px;
+  }
+
+  .notificationPanelHeader h3 {
+    font-size: 15px;
+  }
+
+  .markAllButton {
+    max-width: 82px;
+
+    overflow: hidden;
+
+    padding: 0 7px;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+/* =========================================================
+   AVATAR
+   ========================================================= */
+
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 38px;
+  height: 38px;
+
+  padding: 0;
+
+  flex: 0 0 38px;
+
+  overflow: hidden;
+
+  color: #ffffff;
+
+  background: linear-gradient(
+    135deg,
+    #159fd3,
+    #22b8e6
+  );
+
+  border: 2px solid
+    rgba(255, 255, 255, 0.3);
+
+  border-radius: 50%;
+
+  font-family:
+    "Plus Jakarta Sans",
+    "Inter",
+    sans-serif;
+
+  font-size: 12px;
+  font-weight: 800;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 0 0 3px
+    rgba(34, 184, 230, 0.08);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.avatar:hover {
+  transform: translateY(-1px);
+
+  border-color:
+    rgba(83, 201, 239, 0.75);
+
+  box-shadow:
+    0 0 0 4px
+    rgba(34, 184, 230, 0.12);
+}
+
+.avatar img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+}
+
+/* =========================================================
+   LAPTOP
+   ========================================================= */
+
+@media (max-width: 1100px) and (min-width: 901px) {
+  .header {
+    padding: 0 18px;
+  }
+
+  .centerBrandMain {
+    gap: 7px;
+  }
+
+  .centerLogoWrap,
+  .centerLogo {
+    width: 34px;
+    height: 34px;
+
+    flex-basis: 34px;
+  }
+
+  .centerMass {
+    font-size: 15px;
+  }
+
+  .centerSeparator {
+    font-size: 13px;
+  }
+
+  .centerTitle {
+    font-size: 10px;
+  }
+
+  .centerTagline {
+    font-size: 8px;
+  }
+}
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 900px) {
+  .header {
+    left: 0;
+
+    grid-template-columns:
+      auto
+      1fr
+      auto;
+
+    padding: 0 14px;
+  }
+
+  .mobileMenuButton {
+    display: inline-flex;
+  }
+
+  .compactBrand {
+    display: none;
+  }
+
+  .centerBrand {
+    justify-self: center;
+  }
+
+  .centerSeparator,
+  .centerTitle,
+  .centerTagline {
+    display: none;
+  }
+}
+
+/* =========================================================
+   MOBILE
+   FINAL:
+
+             [LOGO]
+              MASS
+   ========================================================= */
+
+@media (max-width: 767px) {
+  .header {
+    position: fixed;
+
+    top: 0;
+    right: 0;
+    left: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 68px;
+
+    padding: 0 10px;
+
+    z-index: 1100;
+  }
+
+  /* -------------------------------------------------------
+     LEFT MENU
+     ------------------------------------------------------- */
+
+  .left {
+    position: absolute;
+
+    top: 50%;
+    left: 10px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 38px;
+    height: 38px;
+
+    margin: 0;
+    padding: 0;
+
+    transform: translateY(-50%);
+
+    z-index: 100;
+  }
+
+  .mobileMenuButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 38px;
+    height: 38px;
+
+    margin: 0;
+    padding: 0;
+
+    flex: 0 0 38px;
+  }
+
+  .mobileMenuButton svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .compactBrand {
+    display: none;
+  }
+
+  /* -------------------------------------------------------
+     CENTER
+     ------------------------------------------------------- */
+
+  .centerBrand {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    width: max-content;
+    height: auto;
+
+    margin: 0;
+    padding: 0;
+
+    transform: translate(-50%, -50%);
+
+    z-index: 50;
+
+    pointer-events: none;
+  }
+
+  /* -------------------------------------------------------
+     LOGO + MASS STACK
+     ------------------------------------------------------- */
+
+  .centerBrandMain {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    width: max-content;
+    height: auto;
+
+    gap: 2px;
+
+    margin: 0;
+    padding: 0;
+
+    white-space: normal;
+  }
+
+  .centerLogoWrap {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 27px;
+    height: 27px;
+
+    margin: 0;
+    padding: 0;
+
+    flex: 0 0 27px;
+  }
+
+  .centerLogo {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 27px;
+    height: 27px;
+
+    margin: 0;
+    padding: 0;
+
+    flex: 0 0 27px;
+  }
+
+  .logoAura {
+    inset: -4px;
+  }
+
+  .centerMass {
+    display: block;
+
+    width: max-content;
+    height: auto;
+
+    margin: 0;
+    padding: 0;
+
+    color: #ffffff;
+
+    font-size: 13px;
+    font-weight: 800;
+
+    line-height: 1;
+
+    letter-spacing: 0.08em;
+
+    white-space: nowrap;
+  }
+
+  /* -------------------------------------------------------
+     HIDE DESKTOP BRAND CONTENT
+     ------------------------------------------------------- */
+
+  .centerSeparator,
+  .centerTitle,
+  .centerTagline {
+    display: none !important;
+  }
+
+  /* -------------------------------------------------------
+     RIGHT ACTIONS
+     ------------------------------------------------------- */
+
+  .right {
+    position: absolute;
+
+    top: 50%;
+    right: 10px;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 5px;
+
+    width: auto;
+    height: auto;
+
+    margin: 0;
+    padding: 0;
+
+    transform: translateY(-50%);
+
+    z-index: 100;
+  }
+
+  .iconButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 34px;
+    height: 34px;
+
+    margin: 0;
+    padding: 0;
+
+    flex: 0 0 34px;
+
+    border-radius: 9px;
+  }
+
+  .iconButton svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 34px;
+    height: 34px;
+
+    margin: 0;
+    padding: 0;
+
+    flex: 0 0 34px;
+  }
+}
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 480px) {
+  .header {
+    height: 64px;
+
+    padding: 0 8px;
+  }
+
+  .left {
+    left: 8px;
+
+    width: 34px;
+    height: 34px;
+  }
+
+  .mobileMenuButton {
+    width: 34px;
+    height: 34px;
+
+    flex-basis: 34px;
+  }
+
+  .mobileMenuButton svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .centerLogoWrap,
+  .centerLogo {
+    width: 25px;
+    height: 25px;
+
+    flex-basis: 25px;
+  }
+
+  .centerMass {
+    font-size: 12px;
+
+    line-height: 1;
+  }
+
+  .right {
+    right: 8px;
+
+    gap: 4px;
+  }
+
+  .iconButton {
+    width: 32px;
+    height: 32px;
+
+    flex-basis: 32px;
+  }
+
+  .iconButton svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .avatar {
+    width: 32px;
+    height: 32px;
+
+    flex-basis: 32px;
+  }
+
+  .notificationDot {
+    top: 6px;
+    right: 6px;
+
+    width: 5px;
+    height: 5px;
+  }
+}
+
+/* =========================================================
+   VERY SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 360px) {
+  .header {
+    height: 62px;
+
+    padding: 0 6px;
+  }
+
+  .left {
+    left: 6px;
+
+    width: 30px;
+    height: 30px;
+  }
+
+  .mobileMenuButton {
+    width: 30px;
+    height: 30px;
+
+    flex-basis: 30px;
+  }
+
+  .mobileMenuButton svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .centerLogoWrap,
+  .centerLogo {
+    width: 23px;
+    height: 23px;
+
+    flex-basis: 23px;
+  }
+
+  .centerMass {
+    font-size: 11px;
+  }
+
+  .right {
+    right: 6px;
+
+    gap: 3px;
+  }
+
+  .iconButton {
+    width: 30px;
+    height: 30px;
+
+    flex-basis: 30px;
+  }
+
+  .iconButton svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .avatar {
+    width: 30px;
+    height: 30px;
+
+    flex-basis: 30px;
+  }
+}
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .header,
+  .mobileMenuButton,
+  .iconButton,
+  .avatar {
+    transition: none;
+  }
+}
+
+
+/* =========================================================
+   SEARCH OVERLAY
+   ========================================================= */
+
+.searchOverlay {
+  position: fixed;
+  inset: 0;
+
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+
+  padding: 100px 20px 30px;
+
+  background: rgba(5, 14, 28, 0.55);
+
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  z-index: 2000;
+
+  animation: massSearchFade 0.18s ease-out;
+}
+
+.searchPanel {
+  width: min(680px, 100%);
+
+  overflow: hidden;
+
+  background: var(--surface);
+
+  border: 1px solid var(--border);
+
+  border-radius: 18px;
+
+  box-shadow:
+    0 30px 80px rgba(15, 23, 42, 0.25),
+    0 0 35px rgba(34, 211, 238, 0.08);
+
+  animation: massSearchPanel 0.22s ease-out;
+}
+
+.searchHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 17px 18px;
+
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.searchHeading {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  color: var(--primary);
+}
+
+.searchHeading > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.searchHeading strong {
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.searchHeading span {
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+.searchClose {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 34px;
+  height: 34px;
+
+  padding: 0;
+
+  color: var(--text-secondary);
+  background: var(--surface-soft);
+
+  border: 1px solid var(--border);
+  border-radius: 9px;
+
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.searchClose:hover {
+  color: var(--text);
+  background: var(--surface-hover);
+  border-color: var(--primary);
+}
+
+.searchInputWrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  height: 50px;
+
+  margin: 16px;
+  padding: 0 13px;
+
+  color: var(--primary);
+
+  background: var(--surface-soft);
+
+  border: 1px solid var(--border);
+
+  border-radius: 11px;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.searchInputWrap:focus-within {
+  border-color: var(--primary);
+
+  box-shadow:
+    0 0 0 3px var(--primary-soft);
+}
+
+.searchInputWrap input {
+  flex: 1;
+
+  min-width: 0;
+  height: 100%;
+
+  padding: 0;
+
+  color: var(--text);
+  background: transparent;
+
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+}
+
+.searchInputWrap input:focus {
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+}
+
+.searchInputWrap input::placeholder {
+  color: var(--text-muted);
+}
+
+.searchInputWrap kbd {
+  padding: 4px 7px;
+
+  color: var(--text-secondary);
+  background: var(--surface);
+
+  border: 1px solid var(--border);
+  border-radius: 5px;
+
+  font-size: 9px;
+  font-family: "Inter", sans-serif;
+}
+
+.searchEmpty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 8px;
+
+  padding: 38px 24px 48px;
+
+  text-align: center;
+
+  color: var(--primary);
+}
+
+.searchEmpty strong {
+  color: var(--text);
+  font-size: 13px;
+}
+
+.searchEmpty span {
+  max-width: 420px;
+
+  color: var(--text-secondary);
+
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.searchResults {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  min-height: 130px;
+
+  padding: 24px;
+
+  color: var(--text);
+}
+
+.searchResultLabel {
+  color: var(--text-muted);
+
+  font-size: 10px;
+
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.searchResults strong {
+  color: var(--primary);
+  font-size: 14px;
+}
+
+@keyframes massSearchFade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes massSearchPanel {
+  from {
+    opacity: 0;
+    transform: translateY(-12px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =========================================================
+   MOBILE SEARCH
+   ========================================================= */
+
+@media (max-width: 767px) {
+  .searchOverlay {
+    padding: 78px 10px 20px;
+  }
+
+  .searchPanel {
+    width: 100%;
+    border-radius: 15px;
+  }
+
+  .searchHeader {
+    padding: 14px;
+  }
+
+  .searchInputWrap {
+    height: 46px;
+    margin: 12px;
+  }
+
+  .searchInputWrap kbd {
+    display: none;
+  }
+
+  .searchEmpty {
+    padding: 34px 18px 40px;
+  }
+}

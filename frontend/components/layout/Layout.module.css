@@ -1,0 +1,209 @@
+/* =========================================================
+   PAGE CONTAINER
+========================================================= */
+
+.pageContainer {
+  width: 100%;
+  max-width: 1440px;
+
+  margin: 0 auto;
+
+  padding:
+    28px
+    30px
+    40px;
+
+  box-sizing: border-box;
+}
+
+
+/* =========================================================
+   APP SHELL
+========================================================= */
+
+:global(.app-shell) {
+  --sidebar-width: 252px;
+
+  display: flex;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 100dvh;
+
+  background: var(--background);
+
+  overflow-x: clip;
+}
+
+:global(.app-shell.sidebar-collapsed) {
+  --sidebar-width: 76px;
+}
+
+
+/* =========================================================
+   MAIN AREA
+========================================================= */
+
+:global(.main-area) {
+  display: flex;
+
+  flex: 1;
+
+  min-width: 0;
+  min-height: 100dvh;
+
+  flex-direction: column;
+
+  margin-left: var(--sidebar-width);
+
+  transition:
+    margin-left 0.28s ease;
+
+  overflow: visible;
+}
+
+
+/* =========================================================
+   PAGE CONTENT
+========================================================= */
+
+:global(.page-content) {
+  flex: 1;
+
+  width: 100%;
+
+  min-width: 0;
+  min-height: 0;
+
+  margin-top: var(--header-height);
+
+  overflow-x: clip;
+  overflow-y: auto;
+
+  overscroll-behavior: contain;
+
+  box-sizing: border-box;
+}
+
+
+/* =========================================================
+   LARGE DESKTOP
+========================================================= */
+
+@media (min-width: 1440px) {
+  .pageContainer {
+    padding-left: 42px;
+    padding-right: 42px;
+  }
+}
+
+
+/* =========================================================
+   LAPTOP
+========================================================= */
+
+@media (max-width: 1200px) {
+  .pageContainer {
+    padding:
+      26px
+      24px
+      36px;
+  }
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 900px) and (min-width: 768px) {
+  :global(.app-shell),
+  :global(.app-shell.sidebar-collapsed) {
+    --sidebar-width: 76px;
+  }
+
+  :global(.main-area) {
+    margin-left: 76px;
+  }
+
+  .pageContainer {
+    padding:
+      24px
+      20px
+      34px;
+  }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 767px) {
+  :global(.app-shell),
+  :global(.app-shell.sidebar-collapsed) {
+    --sidebar-width: 0px;
+  }
+
+  :global(.main-area) {
+    width: 100%;
+
+    margin-left: 0;
+
+    min-height: 100dvh;
+  }
+
+  :global(.page-content) {
+    width: 100%;
+
+    margin-top: var(--header-height);
+
+    overflow-x: clip;
+  }
+
+  .pageContainer {
+    width: 100%;
+
+    padding:
+      20px
+      14px
+      30px;
+  }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+  .pageContainer {
+    padding:
+      18px
+      10px
+      26px;
+  }
+}
+
+
+/* =========================================================
+   VERY SMALL DEVICES
+========================================================= */
+
+@media (max-width: 360px) {
+  .pageContainer {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  :global(.main-area) {
+    transition: none;
+  }
+}
