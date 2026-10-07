@@ -12,6 +12,14 @@ from database.base import Base
 # Future models must also be imported here to be included in migrations.
 from database.models.user import User
 from database.models.user_preference import UserPreference
+# Import all current application models so Alembic can detect their
+# tables and relationships during migration autogeneration.
+#
+# Whenever a new database model is added in the future, its module must
+# also be imported here before generating an Alembic migration.
+from database.models.task import Task
+from database.models.email import Email
+from database.models.calendar_event import CalendarEvent
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
