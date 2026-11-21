@@ -1,4 +1,5 @@
 import type { AssistantMessage } from "@/types/assistant";
+import type { RetrievedContext } from "@/types/rag";
 
 export interface AssistantChatRequest {
   messages: AssistantMessage[];
@@ -10,6 +11,7 @@ export interface AssistantChatResponse {
   response?: string;
   answer?: string;
   assistantMessage?: AssistantMessage;
+  sources?: RetrievedContext[];
 }
 
 const API_BASE_URL =
@@ -51,7 +53,7 @@ function extractAssistantContent(
 
 export async function sendAssistantMessage(
   messages: AssistantMessage[],
-): Promise<AssistantMessage> {
+): Promise<{ message: AssistantMessage; sources: RetrievedContext[] }> {
   const requestBody: AssistantChatRequest = {
     messages,
   };
@@ -104,16 +106,12 @@ export async function sendAssistantMessage(
   }
 
   return {
-    id:
-      data.assistantMessage?.id ??
-      crypto.randomUUID(),
-
-    role: "assistant",
-
-    content,
-
-    createdAt:
-      data.assistantMessage?.createdAt ??
-      new Date().toISOString(),
+    message: {
+      id: data.assistantMessage?.id ?? crypto.randomUUID(),
+      role: "assistant",
+      content,
+      createdAt: data.assistantMessage?.createdAt ?? new Date().toISOString(),
+    },
+    sources: data.sources ?? [],
   };
 }

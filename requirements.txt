@@ -1,0 +1,14 @@
+fastapi
+uvicorn
+langchain
+langchain-core
+langchain-groq
+chromadb>=1.5.9,<2
+sentence-transformers
+pydantic-settings
+python-dotenv
+sqlalchemy
+alembic
+psycopg[binary]
+# Keep Chroma and ONNX compatible with older Windows system runtimes.
+msvc-runtime==14.51.36231; sys_platform == "win32"
