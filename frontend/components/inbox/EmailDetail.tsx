@@ -112,6 +112,13 @@ export default function EmailDetail({
           </div>
         )}
 
+        {email.draftReply && (
+          <section aria-label="Draft reply">
+            <h3>Draft reply</h3>
+            <div className={styles.messageBody}>{email.draftReply}</div>
+          </section>
+        )}
+
         {email.requiresApproval && (
           <div className={styles.approvalNotice}>
             <strong>Approval required</strong>

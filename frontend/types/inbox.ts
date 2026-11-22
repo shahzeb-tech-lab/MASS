@@ -28,6 +28,7 @@ export interface InboxEmail {
 
   meetingRequest?: boolean;
   requiresApproval?: boolean;
+  draftReply?: string | null;
 
   aiSummary?: string;
   recommendedAction?: string;

@@ -9,9 +9,11 @@ import {
 import type {
   AssistantMessage,
 } from "@/types/assistant";
+import type { RetrievedContext } from "@/types/rag";
 
 interface UseAssistantReturn {
   messages: AssistantMessage[];
+  sources: RetrievedContext[];
   loading: boolean;
   error: string;
   sendMessage: (content: string) => Promise<void>;
@@ -24,6 +26,7 @@ export function useAssistant(): UseAssistantReturn {
     AssistantMessage[]
   >([]);
 
+  const [sources, setSources] = useState<RetrievedContext[]>([]);
   const [loading, setLoading] = useState(false);
 
   const [error, setError] = useState("");
@@ -51,17 +54,19 @@ export function useAssistant(): UseAssistantReturn {
       ];
 
       setMessages(nextHistory);
+      setSources([]);
       setLoading(true);
 
       try {
-        const assistantMessage =
+        const { message, sources } =
           await sendAssistantMessage(
             nextHistory,
           );
 
+        setSources(sources);
         setMessages((currentMessages) => [
           ...currentMessages,
-          assistantMessage,
+          message,
         ]);
       } catch (requestError) {
         const errorMessage =
@@ -79,6 +84,7 @@ export function useAssistant(): UseAssistantReturn {
 
   const clearConversation = useCallback(() => {
     setMessages([]);
+    setSources([]);
     setError("");
   }, []);
 
@@ -88,6 +94,7 @@ export function useAssistant(): UseAssistantReturn {
 
   return {
     messages,
+    sources,
     loading,
     error,
     sendMessage,

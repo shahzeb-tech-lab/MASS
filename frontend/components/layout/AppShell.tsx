@@ -34,7 +34,7 @@ export default function AppShell({
     pathname.startsWith("/automations") ||
     pathname.startsWith("/integrations") ||
     pathname.startsWith("/notifications") ||
-    pathname.startsWith("/actions") ||
+    pathname.startsWith("/ai-actions") ||
     pathname.startsWith("/rag-memory") ||
     pathname.startsWith("/settings");
 

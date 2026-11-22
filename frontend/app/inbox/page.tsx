@@ -131,14 +131,15 @@ export default function InboxPage() {
       setError(null);
       setDrafting(true);
 
-      await createReplyDraft(selectedEmail.id);
+      const reply = await createReplyDraft(selectedEmail.id);
 
       setEmails((current) =>
         current.map((email) =>
           email.id === selectedEmail.id
             ? {
                 ...email,
-                requiresApproval: true,
+                requiresApproval: reply.requiresApproval,
+                draftReply: reply.draft,
               }
             : email,
         ),

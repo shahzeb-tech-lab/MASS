@@ -1,11 +1,8 @@
 "use client";
 
-import { FormEvent, useEffect, useRef, useState } from "react";
+import { FormEvent, useEffect, useRef } from "react";
 
 import { useAssistant } from "@/hooks/useAssistant";
-import { retrieveContext } from "@/services/rag";
-
-import type { RetrievedContext } from "@/types/rag";
 
 import ChatInput from "@/components/assistant/ChatInput";
 import ChatWindow from "@/components/assistant/ChatWindow";
@@ -68,18 +65,13 @@ const STARTER_QUESTIONS = [
 export default function AssistantPage() {
   const {
     messages,
+    sources: contexts,
     loading,
     error,
     sendMessage,
     clearError,
   } = useAssistant();
 
-  const [contexts, setContexts] = useState<
-    RetrievedContext[]
-  >([]);
-
-  const [contextLoading, setContextLoading] =
-    useState(false);
 
   const bottomRef =
     useRef<HTMLDivElement | null>(null);
@@ -91,25 +83,6 @@ export default function AssistantPage() {
     });
   }, [messages, loading]);
 
-  const retrieveWorkspaceContext = async (
-    query: string,
-  ) => {
-    setContextLoading(true);
-
-    try {
-      const result = await retrieveContext({
-        query,
-        topK: 6,
-      });
-
-      setContexts(result.contexts ?? []);
-    } catch {
-      setContexts([]);
-    } finally {
-      setContextLoading(false);
-    }
-  };
-
   const handleSend = async (message: string) => {
     const trimmedMessage = message.trim();
 
@@ -117,7 +90,6 @@ export default function AssistantPage() {
       return;
     }
 
-    void retrieveWorkspaceContext(trimmedMessage);
 
     await sendMessage(trimmedMessage);
   };
@@ -389,7 +361,7 @@ export default function AssistantPage() {
                   styles.contextStatus
                 }
               >
-                {contextLoading
+                {loading
                   ? "Retrieving"
                   : contexts.length > 0
                     ? `${contexts.length} found`
@@ -424,7 +396,7 @@ export default function AssistantPage() {
               <div
                 className={styles.contextList}
               >
-                {contexts.map((context) => (
+                {contexts.map((context, index) => (
                   <article
                     key={context.id}
                     className={
@@ -437,7 +409,7 @@ export default function AssistantPage() {
                       }
                     >
                       <span>
-                        {context.source.type}
+                        [{index + 1}] {context.source.type}
                       </span>
 
                       <span>
